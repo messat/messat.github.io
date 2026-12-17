@@ -390,6 +390,31 @@ h3 { margin: 0 0 0.25rem; font-size: 1.375rem; font-weight: 700; line-height: 1.
   line-height: 1.2;
 }
 .stack img { width: 32px; height: 32px; object-fit: contain; }
+
+/* Hover (mouse only): the tile fills with its row colour from the top down, and the colour
+   lifts back up when the pointer leaves. The name turns white once the colour reaches it,
+   and each icon sits on a small white square so it stays visible on the colour.
+   The delays time the name and icon changes to the moment the moving colour passes them. */
+.stack li { position: relative; overflow: hidden; transition: color 0.05s linear 0.12s, border-color 0.5s ease; }
+.stack li::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--c);
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.stack li > * { position: relative; }
+.stack img { border-radius: 6px; transition: background-color 0.06s linear 0.19s, box-shadow 0.06s linear 0.19s; }
+@media (hover: hover) {
+  .stack li:hover { color: #fff; border-color: var(--c); transition: color 0.05s linear 0.2s, border-color 0.5s ease; }
+  .stack li:hover::before { transform: scaleY(1); }
+  .stack li:hover img { background: #fff; box-shadow: 0 0 0 5px #fff; transition: background-color 0.06s linear 0.13s, box-shadow 0.06s linear 0.13s; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .stack li, .stack li::before, .stack img { transition: none; }
+}
 @media (min-width: 60rem) {
   /* The tiles start level with the heading. The last row soaks up any extra height,
      so the tiles never stretch the gaps between the heading and the paragraphs. */
