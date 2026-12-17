@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+  // Pick the theme before the page paints: a saved choice wins, otherwise follow the device.
+  (function () {
+    var theme = null;
+    try { theme = localStorage.getItem('theme'); } catch (e) {}
+    if (theme !== 'light' && theme !== 'dark') {
+      theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    }
+    document.documentElement.setAttribute('data-theme', theme);
+  })();
+</script>
+<title>Muhammad Essat | Software developer</title>
+<meta name="description" content="Software developer in C#, .NET and Azure.">
+<meta property="og:title" content="Muhammad Essat | Software developer">
+<meta property="og:description" content="Software developer in C#, .NET and Azure.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://messat.github.io/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%232450D8'/%3E%3Ctext x='32' y='43' font-family='Segoe UI,Arial,sans-serif' font-size='28' font-weight='700' text-anchor='middle' fill='%23fff'%3EME%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script src="script.js" defer></script>
+</head>
+<body>
+
+<!-- Icons used by the LinkedIn and GitHub buttons -->
+<svg width="0" height="0" style="position: absolute" aria-hidden="true">
+  <symbol id="icon-linkedin" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></symbol>
+  <symbol id="icon-github" viewBox="0 0 16 16"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></symbol>
+</svg>
+
+<div class="page">
+
+<header class="intro">
+  <button class="theme-toggle" type="button" aria-label="Dark mode" title="Dark mode" aria-pressed="false" hidden>
+    <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+    <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v2M12 20.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M1.5 12h2M20.5 12h2M4.6 19.4L6 18M18 6l1.4-1.4"/></svg>
+  </button>
+  <h1>Muhammad Essat</h1>
+  <p class="role">Software developer in C#, .NET and Azure.</p>
+  <p>I spent 18 months at Blacklight Software as a Level 4 apprentice, building and supporting client apps on the Microsoft stack, and finished with a Merit overall and a Distinction for my end-point assessment project.</p>
+  <p class="looking">I'm looking for a junior developer role, ideally in C#, .NET and Azure, but I'm open to other opportunities and to learning new languages and frameworks. I'm based in Yorkshire.</p>
+  <div class="actions">
+    <a class="button linkedin" href="https://www.linkedin.com/in/muhammad-essat-a308222a5/"><svg aria-hidden="true"><use href="#icon-linkedin"/></svg>Message me on LinkedIn</a>
+    <a class="button github" href="https://github.com/messat"><svg aria-hidden="true"><use href="#icon-github"/></svg>See my GitHub</a>
+  </div>
+</header>
+
+<nav class="index" aria-label="Projects">
+  <ul>
+    <li style="--c: var(--blue); --on: #fff"><a href="#code-repo-analysis-dashboard">Code Repo Analysis Dashboard</a></li>
+    <li style="--c: var(--magenta); --on: #fff"><a href="#kudos-wall">Kudos Wall</a></li>
+    <li style="--c: var(--teal); --on: #fff"><a href="#dynamics-workbench">Dynamics Workbench</a></li>
+    <li style="--c: var(--amber); --on: var(--on-dark)"><a href="#events-space">Events Space</a></li>
+    <li style="--c: var(--green); --on: #fff"><a href="#sportmeets">Sportmeets</a></li>
+    <li style="--c: var(--red); --on: #fff"><a href="#north-community-news">North Community News</a></li>
+  </ul>
+</nav>
+
+<!-- Contents list: shown on the right on wide screens -->
+<nav class="toc" aria-labelledby="toc-title">
+  <p class="toc-title" id="toc-title">On this page</p>
+  <ul>
+    <li><a href="#code-repo-analysis-dashboard">Code Repo Analysis Dashboard</a></li>
+    <li><a href="#blacklight-projects">More from my apprenticeship</a>
+      <ul>
+        <li style="--c: var(--magenta)"><a href="#kudos-wall">Kudos Wall</a></li>
+        <li style="--c: var(--teal)"><a href="#dynamics-workbench">Dynamics Workbench</a></li>
+      </ul>
+    </li>
+    <li><a href="#earlier-projects">Earlier projects</a>
+      <ul>
+        <li style="--c: var(--amber)"><a href="#events-space">Events Space</a></li>
+        <li style="--c: var(--green)"><a href="#sportmeets">Sportmeets</a></li>
+        <li style="--c: var(--red)"><a href="#north-community-news">North Community News</a></li>
+      </ul>
+    </li>
+    <li><a href="#skills-title">Skills</a></li>
+    <li><a href="#experience-title">Blacklight Software</a></li>
+    <li><a href="#education-title">Education and certifications</a></li>
+    <li><a href="#get-in-touch">Get in touch</a></li>
+  </ul>
+</nav>
+
+<main>
+
+  <section class="first" id="code-repo-analysis-dashboard" aria-labelledby="feature-title">
+    <div class="feature">
+      <h2 id="feature-title">Code Repo Analysis Dashboard</h2>
+      <p class="award">End-point assessment project at Blacklight Software, awarded a <span class="nowrap">Distinction<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 14.8L4.6 21.4L7.4 20.6L8.9 22.9L10.1 16.8M17.4 14.8L19.4 21.4L16.6 20.6L15.1 22.9L13.9 16.8"/><path d="M12 3A1.75 1.75 0 0 1 15.2 3.86A1.75 1.75 0 0 1 17.54 6.2A1.75 1.75 0 0 1 18.4 9.4A1.75 1.75 0 0 1 17.54 12.6A1.75 1.75 0 0 1 15.2 14.94A1.75 1.75 0 0 1 12 15.8A1.75 1.75 0 0 1 8.8 14.94A1.75 1.75 0 0 1 6.46 12.6A1.75 1.75 0 0 1 5.6 9.4A1.75 1.75 0 0 1 6.46 6.2A1.75 1.75 0 0 1 8.8 3.86A1.75 1.75 0 0 1 12 3Z"/><circle cx="12" cy="9.4" r="3.6"/></svg></span></p>
+      <p>A nightly security check for every repository in an Azure DevOps organisation. I wrote three scanners in C# that look for hard-coded secrets, vulnerable NuGet packages and insecure code, with Roslyn doing the code analysis.</p>
+      <p>Developers go through the findings on a Blazor Server dashboard, mark false positives, and can press Scan now instead of waiting for the next night. The build fails if test coverage drops below 80%.</p>
+
+      <div class="gallery">
+        <figure>
+          <a class="shot" href="https://www.youtube.com/watch?v=RfSHf4KlVD0">
+            <span class="shot-name">Demo video</span>
+            <img src="images/code-repo-analysis-dashboard.png" alt="The dashboard's Home page, with open findings by severity, by repository and by type" onerror="this.remove()">
+          </a>
+          <figcaption><a href="https://www.youtube.com/watch?v=RfSHf4KlVD0">Watch the demo on YouTube</a></figcaption>
+        </figure>
+        <figure>
+          <a class="shot wide" href="images/architecture.png">
+            <span class="shot-name">Architecture diagram</span>
+            <img src="images/architecture.png" alt="Scanner architecture: enqueuer and scanner Container Apps Jobs, storage queues, Azure DevOps, nuget.org, Key Vault, Azure SQL and the Blazor dashboard" onerror="this.remove()">
+          </a>
+          <figcaption><a href="images/architecture.png">See the architecture diagram full size</a></figcaption>
+        </figure>
+      </div>
+
+      <p class="flow-title" id="flow-title">How the three repos fit together</p>
+      <ol class="flow" aria-labelledby="flow-title">
+        <li><a href="https://github.com/messat/Enqueuer"><span class="name">Enqueuer</span><span class="does">Queues the scans</span></a></li>
+        <li><a href="https://github.com/messat/RepoScanner"><span class="name">RepoScanner</span><span class="does">Runs them on Azure Container Apps Jobs</span></a></li>
+        <li><a href="https://github.com/messat/Dashboard"><span class="name">Dashboard</span><span class="does">Shows the results</span></a></li>
+      </ol>
+
+      <ul class="tags" aria-label="Built with">
+        <li>C#</li><li>.NET 10</li><li>Blazor Server</li><li>Fluent UI</li><li>EF Core</li><li>Azure SQL</li><li>Roslyn</li><li>Docker</li><li>Azure Container Apps Jobs</li><li>Storage Queues</li><li>Key Vault</li><li>Azure Pipelines</li><li>NUnit</li>
+      </ul>
+    </div>
+  </section>
+
+  <section aria-labelledby="blacklight-projects">
+    <h2 id="blacklight-projects">More from my apprenticeship</h2>
+
+    <article class="project" id="kudos-wall" style="--c: var(--magenta); --on: #fff">
+      <a class="shot" href="https://kudos-wall.runasp.net/">
+        <span class="shot-name">Kudos Wall</span>
+        <img src="images/kudos-wall.png" alt="The Kudos Wall, with filters above a grid of kudos cards" loading="lazy" onerror="this.remove()">
+      </a>
+      <div>
+        <h3>Kudos Wall</h3>
+        <p class="context">Blacklight Software, apprenticeship project</p>
+        <p>A staff recognition app where colleagues thank each other against a company value, like each other's posts and filter the wall. It has unit, integration and Selenium tests, and an Azure DevOps pipeline that deploys to Azure App Service in stages, dev first and then UAT.</p>
+        <ul class="tags" aria-label="Built with">
+          <li>C#</li><li>.NET 10</li><li>Blazor Server</li><li>ASP.NET Identity</li><li>EF Core</li><li>SQL Server</li><li>NUnit</li><li>Moq</li><li>Selenium</li><li>Azure DevOps</li>
+        </ul>
+        <ul class="links">
+          <li><a href="https://kudos-wall.runasp.net/">Live site</a></li>
+          <li><a href="https://github.com/messat/Kudos-Wall">Repo</a></li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="project" id="dynamics-workbench" style="--c: var(--teal); --on: #fff">
+      <a class="shot" href="https://www.youtube.com/watch?v=sxlTpkVnTCM">
+        <span class="shot-name">Dynamics Workbench</span>
+        <img src="images/dynamics-workbench.png" alt="The Dynamics 365 Workbench process flow: export, view, compare and import" loading="lazy" onerror="this.remove()">
+      </a>
+      <div>
+        <h3>Dynamics Workbench</h3>
+        <p class="context">Blacklight Software, apprenticeship project</p>
+        <p>An ALM tool for moving Dynamics 365 solutions between environments. It exports, compares and imports solutions through the Dataverse Web API and shows the XML side by side.</p>
+        <p>PowerShell scripts unpack each solution into a Git feature branch and raise a pull request in Azure DevOps, so changes get reviewed like any other code. Sign-in is through Entra ID, and every import goes into a SQL Server audit trail.</p>
+        <ul class="tags" aria-label="Built with">
+          <li>C#</li><li>.NET 8</li><li>Blazor Server</li><li>Dataverse Web API</li><li>Entra ID</li><li>SQL Server</li><li>PowerShell</li><li>Azure DevOps</li>
+        </ul>
+        <ul class="links">
+          <li><a href="https://www.youtube.com/watch?v=sxlTpkVnTCM">Demo video</a></li>
+          <li><a href="https://github.com/messat/dynamics-workbench">Repo</a></li>
+          <li><a href="https://github.com/messat/power-platform-alm">Scripts repo</a></li>
+        </ul>
+      </div>
+    </article>
+  </section>
+
+  <section aria-labelledby="earlier-projects">
+    <h2 id="earlier-projects">Earlier projects</h2>
+
+    <article class="project" id="events-space" style="--c: var(--amber); --on: var(--on-dark)">
+      <a class="shot" href="https://event-space-connect.netlify.app/">
+        <span class="shot-name">Events Space</span>
+        <img src="images/events-space.png" alt="The Events Space site" loading="lazy" onerror="this.remove()">
+      </a>
+      <div>
+        <h3>Events Space</h3>
+        <p class="context">Paid project</p>
+        <p>An events site that works on phone and desktop, where people can find events and add them straight to their Google Calendar.</p>
+        <ul class="tags" aria-label="Built with">
+          <li>React</li><li>Node.js</li><li>Express</li><li>MongoDB</li><li>Jest</li><li>Supertest</li><li>Google Calendar API</li>
+        </ul>
+        <ul class="links">
+          <li><a href="https://event-space-connect.netlify.app/">Live site</a></li>
+          <li><a href="https://github.com/messat/events-platform-eventSpace">Front end</a></li>
+          <li><a href="https://github.com/messat/events_space_be">Back end</a></li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="project" id="sportmeets" style="--c: var(--green); --on: #fff">
+      <a class="shot" href="https://www.youtube.com/watch?v=0C2tMFOf-g8">
+        <span class="shot-name">Sportmeets</span>
+        <img src="images/sportmeets.png" alt="Sportmeets on Android: the home feed showing an event, and the chats list" loading="lazy" onerror="this.remove()">
+      </a>
+      <div>
+        <h3>Sportmeets</h3>
+        <p class="context">Team project</p>
+        <p>A mobile app for organising and joining sports events, built in a team of five. I wrote the Flask REST API and pair-programmed the Socket.IO messaging service.</p>
+        <ul class="tags" aria-label="Built with">
+          <li>Python</li><li>Flask</li><li>PostgreSQL</li><li>React Native</li><li>Node.js</li><li>Socket.IO</li><li>Pytest</li>
+        </ul>
+        <ul class="links">
+          <li><a href="https://www.youtube.com/watch?v=0C2tMFOf-g8">Presentation video</a></li>
+          <li><a href="https://github.com/AFF4NN/FE-SportMeets">Front end</a></li>
+          <li><a href="https://github.com/messat/BE-SportMeets-Py">Back end</a></li>
+          <li><a href="https://github.com/AGreaves99/BE-socket-io">Messaging</a></li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="project" id="north-community-news" style="--c: var(--red); --on: #fff">
+      <a class="shot" href="https://vss-nc-ncnews.netlify.app/">
+        <span class="shot-name">North Community News</span>
+        <img src="images/north-community-news.png" alt="The North Community News site" loading="lazy" onerror="this.remove()">
+      </a>
+      <div>
+        <h3>North Community News</h3>
+        <p class="context">Northcoders, solo project</p>
+        <p>A news site where you can log in, post articles and comments, vote, filter by topic and page through results. I built the React front end and the REST API behind it.</p>
+        <ul class="tags" aria-label="Built with">
+          <li>JavaScript</li><li>React</li><li>Vite</li><li>Axios</li><li>Bootstrap</li><li>Node.js</li><li>Express</li><li>PostgreSQL</li><li>Jest</li><li>Supertest</li><li>Supabase</li><li>Render</li><li>Netlify</li>
+        </ul>
+        <ul class="links">
+          <li><a href="https://vss-nc-ncnews.netlify.app/">Live site</a></li>
+          <li><a href="https://be-news-api-server.onrender.com/api">API</a></li>
+          <li><a href="https://github.com/messat/nc-news">Front end</a></li>
+          <li><a href="https://github.com/messat/BE-News-API-NC">Back end</a></li>
+        </ul>
+      </div>
+    </article>
+  </section>
+
+  <section aria-labelledby="skills-title">
+    <h2 id="skills-title">Skills</h2>
+    <dl class="skills">
+      <dt>Languages</dt>
+      <dd>C#, JavaScript, Python</dd>
+      <dt>Front end</dt>
+      <dd>Blazor Server, Fluent UI, React, React Native, HTML, CSS</dd>
+      <dt>Back end</dt>
+      <dd>.NET, ASP.NET Core Web API, Entity Framework Core, Roslyn, Node.js, Express, Flask</dd>
+      <dt>Azure</dt>
+      <dd>Functions, Container Apps Jobs, Storage Queues, App Service, Key Vault, Azure SQL</dd>
+      <dt>Dynamics 365 and Power Platform</dt>
+      <dd>Dataverse, C# plugins, Power Automate, canvas and model-driven apps</dd>
+      <dt>Databases</dt>
+      <dd>SQL Server, PostgreSQL, MongoDB</dd>
+      <dt>Version control</dt>
+      <dd>Git, GitHub, Azure DevOps</dd>
+      <dt>Testing</dt>
+      <dd>NUnit, Moq, Selenium, Jest, Supertest, Pytest</dd>
+      <dt>Other</dt>
+      <dd>Docker, CI/CD pipelines, RESTful APIs, Agile, Scrum, TDD</dd>
+    </dl>
+  </section>
+
+  <section aria-labelledby="experience-title">
+    <h2 id="experience-title">Blacklight Software</h2>
+    <p class="context">Software Developer Apprentice, April 2025 to December 2026</p>
+    <p>Blacklight Software is a Microsoft-focused consultancy whose clients include housing associations and pharmaceutical companies. In my role I built Blazor applications on .NET, C# plugins for Dataverse and Power Automate flows, and released changes through Git and Azure DevOps across development, UAT and production.</p>
+    <p>I also worked on the help desk, where I resolved 171 support cases for Dynamics 365 clients. This involved identifying the root cause and explaining the fix clearly to non-technical users. I worked with business analysts on requirements and with project managers on scope and timelines, as part of a Scrum team that met twice a week. During the apprenticeship I earned the Microsoft PL-200 (Power Platform Functional Consultant) certification.</p>
+  </section>
+
+  <section aria-labelledby="education-title">
+    <h2 id="education-title">Education and certifications</h2>
+    <dl class="skills">
+      <dt>Level 4 Software Developer Apprenticeship, Blacklight Software</dt>
+      <dd>2025 to 2026. Merit overall, with a Distinction for the end-point assessment project</dd>
+      <dt>Microsoft Certified: Power Platform Functional Consultant Associate</dt>
+      <dd>PL-200</dd>
+      <dt>Northcoders Software Development Bootcamp</dt>
+      <dd>2024. 13-week bootcamp in JavaScript, Node.js and React, pair programming in Agile teams</dd>
+      <dt>Master of Pharmacy, University of Bradford</dt>
+      <dd>2012 to 2017. 2:1</dd>
+    </dl>
+  </section>
+
+</main>
+
+<footer>
+  <h2 id="get-in-touch">Get in touch</h2>
+  <p>You can reach me on LinkedIn.</p>
+  <div class="actions">
+    <a class="button linkedin" href="https://www.linkedin.com/in/muhammad-essat-a308222a5/"><svg aria-hidden="true"><use href="#icon-linkedin"/></svg>Message me on LinkedIn</a>
+    <a class="button github" href="https://github.com/messat"><svg aria-hidden="true"><use href="#icon-github"/></svg>See my GitHub</a>
+  </div>
+</footer>
+
+</div>
+
+</body>
+</html>
