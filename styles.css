@@ -142,6 +142,20 @@ h1 {
 .button.primary { background: var(--blue); border-color: var(--blue); color: #fff; }
 .button.primary:hover { background: var(--ink); border-color: var(--ink); color: var(--paper); }
 
+/* At a glance: four facts from the page, each card topped with a project colour.
+   On wide screens they sit beside the intro text; on narrower screens, under the buttons. */
+.facts { list-style: none; margin: 2rem 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; max-width: 26rem; }
+.facts li { background: var(--surface); border: 1px solid var(--rule); border-top: 4px solid var(--c); border-radius: 8px; padding: 0.9rem 1rem 1rem; }
+.facts strong { display: block; font-size: 1.35rem; font-weight: 800; line-height: 1.15; letter-spacing: -0.02em; }
+.facts span { display: block; margin-top: 0.3rem; font-size: 0.875rem; line-height: 1.35; color: var(--muted); }
+@media (min-width: 60rem) {
+  .intro { display: grid; grid-template-columns: minmax(0, 1fr) 21rem; column-gap: 3rem; }
+  .intro > h1, .intro > .role { grid-column: 1 / -1; }
+  .intro > p:not(.role), .intro > .actions { grid-column: 1; }
+  .intro .looking { margin-bottom: 0; }
+  .facts { grid-column: 2; grid-row: 3 / span 3; align-self: start; margin-top: 0.3rem; max-width: none; }
+}
+
 /* Project index: one coloured block per project */
 .index ul {
   list-style: none;
