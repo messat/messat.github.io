@@ -391,29 +391,36 @@ h3 { margin: 0 0 0.25rem; font-size: 1.375rem; font-weight: 700; line-height: 1.
 }
 .stack img { width: 32px; height: 32px; object-fit: contain; }
 
-/* Hover (mouse only): the tile fills with its row colour from the top down, and the colour
-   lifts back up when the pointer leaves. The name turns white once the colour reaches it,
-   and each icon sits on a small white square so it stays visible on the colour.
-   The delays time the name and icon changes to the moment the moving colour passes them. */
-.stack li { position: relative; overflow: hidden; transition: color 0.05s linear 0.12s, border-color 0.5s ease; }
-.stack li::before {
+/* Hover (mouse only), for the at-a-glance cards and the technology tiles: the card fills
+   with its colour from the top down, and the colour lifts back up when the pointer leaves.
+   The fill covers the card's border as well, so no light edge shows while it moves.
+   Text switches to the card's "on" colour (white, or dark on yellow) as the moving colour
+   passes it, and each tile icon sits on a small white square so it stays visible.
+   The delays time each switch to the moment the colour reaches that line. */
+.facts li, .stack li { position: relative; clip-path: inset(0 round 8px); }
+.facts li::before, .stack li::before {
   content: "";
   position: absolute;
-  inset: 0;
+  inset: -4px -1px -1px;
   background: var(--c);
   transform: scaleY(0);
   transform-origin: top;
   transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
 }
-.stack li > * { position: relative; }
+.facts li > *, .stack li > * { position: relative; }
+.stack li { transition: color 0.05s linear 0.12s; }
+.facts strong { transition: color 0.05s linear 0.2s; }
+.facts span { transition: color 0.05s linear 0.12s; }
 .stack img { border-radius: 6px; transition: background-color 0.06s linear 0.19s, box-shadow 0.06s linear 0.19s; }
 @media (hover: hover) {
-  .stack li:hover { color: #fff; border-color: var(--c); transition: color 0.05s linear 0.2s, border-color 0.5s ease; }
-  .stack li:hover::before { transform: scaleY(1); }
+  .facts li:hover::before, .stack li:hover::before { transform: scaleY(1); }
+  .stack li:hover { color: #fff; transition: color 0.05s linear 0.2s; }
+  .facts li:hover strong { color: var(--on, #fff); transition: color 0.05s linear 0.12s; }
+  .facts li:hover span { color: var(--on, #fff); transition: color 0.05s linear 0.19s; }
   .stack li:hover img { background: #fff; box-shadow: 0 0 0 5px #fff; transition: background-color 0.06s linear 0.13s, box-shadow 0.06s linear 0.13s; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .stack li, .stack li::before, .stack img { transition: none; }
+  .facts li::before, .stack li::before, .stack li, .stack img, .facts strong, .facts span { transition: none; }
 }
 @media (min-width: 60rem) {
   /* The tiles start level with the heading. The last row soaks up any extra height,
