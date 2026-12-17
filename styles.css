@@ -391,11 +391,11 @@ h3 { margin: 0 0 0.25rem; font-size: 1.375rem; font-weight: 700; line-height: 1.
 }
 .stack img { width: 32px; height: 32px; object-fit: contain; }
 @media (min-width: 60rem) {
-  /* The last row soaks up any extra height, so the tiles never stretch the gap between paragraphs */
+  /* The tiles start level with the heading. The last row soaks up any extra height,
+     so the tiles never stretch the gaps between the heading and the paragraphs. */
   .experience { display: grid; grid-template-columns: minmax(0, 1fr) 21rem; grid-template-rows: auto auto auto auto 1fr; column-gap: 3rem; align-items: start; }
-  .experience > h2, .experience > .context { grid-column: 1 / -1; }
-  .experience > p:not(.context) { grid-column: 1; }
-  .experience > .stack { grid-column: 2; grid-row: 3 / span 3; margin-top: 0.3rem; max-width: none; }
+  .experience > :not(.stack) { grid-column: 1; }
+  .experience > .stack { grid-column: 2; grid-row: 1 / -1; margin-top: 0.35rem; max-width: none; }
 }
 
 /* Footer */
